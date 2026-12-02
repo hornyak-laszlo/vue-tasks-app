@@ -17,8 +17,12 @@ function formSubmitted() {
   }
 }
 
-// function onChange(e: Event) {
+// "Controlled input" version, like React's value + onChange.
+// Note: use @input, not @change. Vue's @change is the native change event
+// and only fires on blur, while React's onChange fires on every keystroke.
+// function onInput(e: Event) {
 //   newTask.value = (e.target as HTMLInputElement).value;
+//   error.value = "";
 // }
 </script>
 
@@ -30,14 +34,15 @@ function formSubmitted() {
         v-model="newTask"
         name="newTask"
         :aria-invalid="!!error || undefined"
+        :aria-describedby="error ? 'invalid-helper' : undefined"
         @input="error = ''"
       />
       <!-- <input
         :value="newTask"
-        @change="onChange"
         name="newTask"
         :aria-invalid="!!error || undefined"
-        @input="error = ''"
+        :aria-describedby="error ? 'invalid-helper' : undefined"
+        @input="onInput"
       /> -->
       <small v-if="error" id="invalid-helper">
         {{ error }}

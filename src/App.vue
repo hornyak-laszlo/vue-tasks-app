@@ -57,7 +57,7 @@ function setFilter(value: TaskFilter) {
 
     <TaskForm @add-task="addTask" />
 
-    <TaskHeader :tasks="tasks" :filter="filter" @setFilter="setFilter" />
+    <TaskHeader :tasks="tasks" :filter="filter" @set-filter="setFilter" />
 
     <TaskList
       :tasks="filteredTasks"

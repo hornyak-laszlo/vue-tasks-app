@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import type { Task } from "../types";
 
-const props = defineProps<{
+defineProps<{
   tasks: Task[];
 }>();
 
-const emits = defineEmits<{
+const emit = defineEmits<{
   toggleDone: [id: string];
   removeTask: [id: string];
 }>();
@@ -13,24 +13,25 @@ const emits = defineEmits<{
 
 <template>
   <TransitionGroup name="task-list" tag="div" class="task-list">
-    <article v-for="task in props.tasks" class="task" :key="task.id">
+    <article v-for="task in tasks" :key="task.id" class="task">
       <label>
         <input
-          @input="emits('toggleDone', task.id)"
-          :checked="task.done"
           type="checkbox"
+          :checked="task.done"
+          @change="emit('toggleDone', task.id)"
         />
         <span :class="{ done: task.done }">{{ task.title }}</span>
       </label>
-      <button @click="emits('removeTask', task.id)" class="outline">
+      <button class="outline" @click="emit('removeTask', task.id)">
         Remove
       </button>
     </article>
   </TransitionGroup>
 </template>
 
-<style>
+<style scoped>
 .task-list {
+  position: relative;
   margin-top: 1rem;
 }
 
@@ -44,6 +45,7 @@ const emits = defineEmits<{
   text-decoration: line-through;
 }
 
+.task-list-move,
 .task-list-enter-active,
 .task-list-leave-active {
   transition: all 0.5s ease;
@@ -52,5 +54,10 @@ const emits = defineEmits<{
 .task-list-leave-to {
   opacity: 0;
   transform: translateX(300px);
+}
+/* Take leaving items out of the flow so the others can slide up. */
+.task-list-leave-active {
+  position: absolute;
+  width: 100%;
 }
 </style>

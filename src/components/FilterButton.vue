@@ -1,14 +1,18 @@
 <script lang="ts" setup>
 import type { TaskFilter } from "../types";
 
-const props = defineProps<{
+defineProps<{
   filter: TaskFilter;
   currentFilter: TaskFilter;
 }>();
 
-const emits = defineEmits<{
+const emit = defineEmits<{
   setFilter: [filter: TaskFilter];
 }>();
+
+// Alternative: move the class logic into a computed.
+// Assign the props first so they can be used in script:
+// const props = defineProps<{ filter: TaskFilter; currentFilter: TaskFilter }>();
 // const buttonClass = computed(() =>
 //   props.currentFilter === props.filter ? "contrast" : "",
 // );
@@ -18,12 +22,10 @@ const emits = defineEmits<{
 <template>
   <button
     class="secondary"
-    @click="emits('setFilter', props.filter)"
-    :class="{
-      contrast: props.currentFilter === props.filter,
-    }"
+    :class="{ contrast: currentFilter === filter }"
+    @click="emit('setFilter', filter)"
   >
-    {{ props.filter }}
+    {{ filter }}
   </button>
 </template>
 
